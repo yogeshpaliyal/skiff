@@ -1,12 +1,12 @@
 # Skiff stats
 
-Updated 2026-12-04T05:25:06+00:00 by the `Stats snapshot` workflow on [yogeshpaliyal/skiff](https://github.com/yogeshpaliyal/skiff).
+Updated 2026-12-05T13:33:10+00:00 by the `Stats snapshot` workflow on [yogeshpaliyal/skiff](https://github.com/yogeshpaliyal/skiff).
 Collected from GitHub's own APIs by this workflow; none of it comes from the Skiff app.
 
 | Metric | Value |
 | --- | --- |
-| Total downloads (all releases, APK and AAB) | 1132 |
-| Stars | 73 (+0 in 7 days) |
+| Total downloads (all releases, APK and AAB) | 1148 |
+| Stars | 74 (+1 in 7 days) |
 | Forks | 2 |
 | Open issues and PRs | 3 |
 
@@ -14,12 +14,12 @@ Collected from GitHub's own APIs by this workflow; none of it comes from the Ski
 
 | Release | Downloads |
 | --- | --- |
-| v1.11.1 | 530 |
+| v1.11.1 | 543 |
 | v1.11.0 | 211 |
 | v1.10.0 | 125 |
 | v1.9.1 | 49 |
 | v1.0.0 | 47 |
-| v1.9.2 | 25 |
+| v1.9.2 | 28 |
 | v1.4.0 | 25 |
 | v1.9.0 | 24 |
 | v1.8.0 | 22 |
