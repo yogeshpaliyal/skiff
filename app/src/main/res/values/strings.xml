@@ -275,4 +275,35 @@
     <string name="no_player_for_stream_install">No video player on %1$s opens this stream. Install VLC (or another player) on the TV, then try again.</string>
     <string name="tv_no_player">No video player on the TV opens this stream. Install VLC on the TV.</string>
     <string name="hint_stream_pairing">Over pairing, the TV picks the app for a stream. To play it in VLC, turn on USB debugging on the TV.</string>
+
+    <!-- TV apps (Settings → ADB tools) -->
+    <string name="tv_apps">TV apps</string>
+    <string name="tv_apps_help">Open, stop, clear data or uninstall the apps on %1$s.</string>
+    <string name="refresh">Refresh</string>
+    <string name="search_apps">Search apps</string>
+    <string name="show_system_apps">Show system apps</string>
+    <string name="no_tv_apps">No apps to show. Turn on Show system apps to see the TV\'s own.</string>
+    <string name="no_tv_apps_match">No app matches that.</string>
+    <string name="app_open">Open</string>
+    <string name="app_force_stop">Force stop</string>
+    <string name="app_clear_data">Clear data</string>
+    <string name="app_uninstall">Uninstall</string>
+    <string name="system_app_note">This app came with the TV, so it can\'t be uninstalled here.</string>
+    <string name="confirm_uninstall">Uninstall %1$s?</string>
+    <string name="confirm_uninstall_body">It\'s removed from %1$s with its data. Install it again from the TV\'s store.</string>
+    <string name="confirm_clear_data">Clear %1$s\'s data?</string>
+    <string name="confirm_clear_data_body">Its settings, sign-ins and downloads are deleted, as if it were just installed.</string>
+    <string name="confirm_clear_system">It came with the TV: the TV may need to set it up again.</string>
+    <string name="tag_system">System</string>
+    <string name="tag_disabled">Disabled</string>
+    <string name="tag_no_icon">No icon</string>
+    <string name="app_action_failed">Couldn\'t do that to %1$s: %2$s</string>
+    <string name="app_opened">Opened %1$s on %2$s.</string>
+    <string name="app_stopped">Stopped %1$s on %2$s.</string>
+    <string name="app_data_cleared">Cleared %1$s\'s data on %2$s.</string>
+    <string name="app_uninstalled">Uninstalled %1$s from %2$s.</string>
+    <string name="log_app_open">Opened app %1$s</string>
+    <string name="log_app_force_stop">Force stopped %1$s</string>
+    <string name="log_app_clear_data">Cleared data of %1$s</string>
+    <string name="log_app_uninstall">Uninstalled %1$s</string>
 </resources>

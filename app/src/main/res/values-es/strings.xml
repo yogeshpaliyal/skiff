@@ -271,4 +271,35 @@
     <string name="no_player_for_stream_install">Ningún reproductor de vídeo de %1$s abre esta transmisión. Instala VLC (u otro reproductor) en la TV y vuelve a intentarlo.</string>
     <string name="tv_no_player">Ningún reproductor de vídeo de la TV abre esta transmisión. Instala VLC en la TV.</string>
     <string name="hint_stream_pairing">Con el emparejamiento, la TV elige la app para una transmisión. Para reproducirla en VLC, activa la depuración USB en la TV.</string>
+
+    <!-- TV apps (Settings → ADB tools) -->
+    <string name="tv_apps">Apps de la TV</string>
+    <string name="tv_apps_help">Abre, detén, borra los datos o desinstala las apps de %1$s.</string>
+    <string name="refresh">Actualizar</string>
+    <string name="search_apps">Buscar apps</string>
+    <string name="show_system_apps">Mostrar apps del sistema</string>
+    <string name="no_tv_apps">No hay apps. Activa Mostrar apps del sistema para ver las de la TV.</string>
+    <string name="no_tv_apps_match">Ninguna app coincide.</string>
+    <string name="app_open">Abrir</string>
+    <string name="app_force_stop">Forzar detención</string>
+    <string name="app_clear_data">Borrar datos</string>
+    <string name="app_uninstall">Desinstalar</string>
+    <string name="system_app_note">Esta app viene con la TV, así que no se puede desinstalar aquí.</string>
+    <string name="confirm_uninstall">¿Desinstalar %1$s?</string>
+    <string name="confirm_uninstall_body">Se quita de %1$s con sus datos. Vuelve a instalarla desde la tienda de la TV.</string>
+    <string name="confirm_clear_data">¿Borrar los datos de %1$s?</string>
+    <string name="confirm_clear_data_body">Se borran sus ajustes, sesiones y descargas, como si se acabara de instalar.</string>
+    <string name="confirm_clear_system">Viene con la TV: puede que la TV tenga que configurarla de nuevo.</string>
+    <string name="tag_system">Sistema</string>
+    <string name="tag_disabled">Desactivada</string>
+    <string name="tag_no_icon">Sin icono</string>
+    <string name="app_action_failed">No se pudo con %1$s: %2$s</string>
+    <string name="app_opened">%1$s abierta en %2$s.</string>
+    <string name="app_stopped">%1$s detenida en %2$s.</string>
+    <string name="app_data_cleared">Datos de %1$s borrados en %2$s.</string>
+    <string name="app_uninstalled">%1$s desinstalada de %2$s.</string>
+    <string name="log_app_open">App %1$s abierta</string>
+    <string name="log_app_force_stop">%1$s detenida</string>
+    <string name="log_app_clear_data">Datos de %1$s borrados</string>
+    <string name="log_app_uninstall">%1$s desinstalada</string>
 </resources>

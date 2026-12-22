@@ -271,4 +271,35 @@
     <string name="no_player_for_stream_install">Nenhum player de vídeo em %1$s abre este stream. Instale o VLC (ou outro player) na TV e tente de novo.</string>
     <string name="tv_no_player">Nenhum player de vídeo na TV abre este stream. Instale o VLC na TV.</string>
     <string name="hint_stream_pairing">No pareamento, a TV escolhe o app para um stream. Para tocá-lo no VLC, ative a depuração USB na TV.</string>
+
+    <!-- TV apps (Settings → ADB tools) -->
+    <string name="tv_apps">Apps da TV</string>
+    <string name="tv_apps_help">Abra, pare, limpe os dados ou desinstale os apps de %1$s.</string>
+    <string name="refresh">Atualizar</string>
+    <string name="search_apps">Pesquisar apps</string>
+    <string name="show_system_apps">Mostrar apps do sistema</string>
+    <string name="no_tv_apps">Nenhum app. Ative Mostrar apps do sistema para ver os da TV.</string>
+    <string name="no_tv_apps_match">Nenhum app corresponde.</string>
+    <string name="app_open">Abrir</string>
+    <string name="app_force_stop">Forçar parada</string>
+    <string name="app_clear_data">Limpar dados</string>
+    <string name="app_uninstall">Desinstalar</string>
+    <string name="system_app_note">Este app veio com a TV, então não pode ser desinstalado aqui.</string>
+    <string name="confirm_uninstall">Desinstalar %1$s?</string>
+    <string name="confirm_uninstall_body">Ele é removido de %1$s com os dados. Instale de novo pela loja da TV.</string>
+    <string name="confirm_clear_data">Limpar os dados de %1$s?</string>
+    <string name="confirm_clear_data_body">As configurações, logins e downloads são apagados, como se tivesse acabado de ser instalado.</string>
+    <string name="confirm_clear_system">Ele veio com a TV: a TV pode precisar configurá-lo de novo.</string>
+    <string name="tag_system">Sistema</string>
+    <string name="tag_disabled">Desativado</string>
+    <string name="tag_no_icon">Sem ícone</string>
+    <string name="app_action_failed">Não foi possível com %1$s: %2$s</string>
+    <string name="app_opened">%1$s aberto em %2$s.</string>
+    <string name="app_stopped">%1$s parado em %2$s.</string>
+    <string name="app_data_cleared">Dados de %1$s limpos em %2$s.</string>
+    <string name="app_uninstalled">%1$s desinstalado de %2$s.</string>
+    <string name="log_app_open">App %1$s aberto</string>
+    <string name="log_app_force_stop">%1$s parado</string>
+    <string name="log_app_clear_data">Dados de %1$s limpos</string>
+    <string name="log_app_uninstall">%1$s desinstalado</string>
 </resources>
