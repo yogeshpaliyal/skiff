@@ -39,6 +39,17 @@ object Demo {
 
     fun nuvioApps() = listOf(TvLink.NuvioApp("com.nuvio.tv", "com.nuvio.tv/com.nuvio.tv.MainActivity", "1.0.0", "Play Store"))
 
+    /** Settings → TV apps: a few installed apps, and some of the TV's own. */
+    fun tvApps(): List<TvLink.TvApp> = listOf(
+        TvLink.TvApp("com.google.android.youtube.tv", system = true, disabled = false, launcher = "com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity"),
+        TvLink.TvApp("in.startv.hotstar", system = false, disabled = false, launcher = "in.startv.hotstar/com.hotstar.MainActivity"),
+        TvLink.TvApp("com.netflix.ninja", system = true, disabled = false, launcher = "com.netflix.ninja/.MainActivity"),
+        TvLink.TvApp("com.nuvio.tv", system = false, disabled = false, launcher = "com.nuvio.tv/com.nuvio.tv.MainActivity"),
+        TvLink.TvApp("org.videolan.vlc", system = false, disabled = false, launcher = "org.videolan.vlc/org.videolan.vlc.StartActivity"),
+        TvLink.TvApp("com.android.vending", system = true, disabled = false, launcher = null),
+        TvLink.TvApp("com.google.android.tvlauncher", system = true, disabled = false, launcher = null),
+    ).sortedWith(compareBy({ !it.named }, { it.name.lowercase() }))
+
     /** The TV's apps for a link: the one for its site first. */
     fun linkApps(link: String, type: String? = null): List<TvLink.LinkApp> {
         if (type != null) return listOf(

@@ -271,4 +271,35 @@
     <string name="no_player_for_stream_install">Aucun lecteur vidéo de %1$s n’ouvre ce flux. Installez VLC (ou un autre lecteur) sur la TV, puis réessayez.</string>
     <string name="tv_no_player">Aucun lecteur vidéo de la TV n’ouvre ce flux. Installez VLC sur la TV.</string>
     <string name="hint_stream_pairing">En appairage, la TV choisit l’app pour un flux. Pour le lire dans VLC, activez le débogage USB sur la TV.</string>
+
+    <!-- TV apps (Settings → ADB tools) -->
+    <string name="tv_apps">Apps de la TV</string>
+    <string name="tv_apps_help">Ouvrir, arrêter, effacer les données ou désinstaller les apps de %1$s.</string>
+    <string name="refresh">Actualiser</string>
+    <string name="search_apps">Rechercher des apps</string>
+    <string name="show_system_apps">Afficher les apps système</string>
+    <string name="no_tv_apps">Aucune app. Activez Afficher les apps système pour voir celles de la TV.</string>
+    <string name="no_tv_apps_match">Aucune app ne correspond.</string>
+    <string name="app_open">Ouvrir</string>
+    <string name="app_force_stop">Forcer l\'arrêt</string>
+    <string name="app_clear_data">Effacer les données</string>
+    <string name="app_uninstall">Désinstaller</string>
+    <string name="system_app_note">Cette app est fournie avec la TV : elle ne peut pas être désinstallée ici.</string>
+    <string name="confirm_uninstall">Désinstaller %1$s ?</string>
+    <string name="confirm_uninstall_body">Elle est retirée de %1$s avec ses données. Réinstallez-la depuis la boutique de la TV.</string>
+    <string name="confirm_clear_data">Effacer les données de %1$s ?</string>
+    <string name="confirm_clear_data_body">Ses réglages, connexions et téléchargements sont supprimés, comme si elle venait d\'être installée.</string>
+    <string name="confirm_clear_system">Elle est fournie avec la TV : la TV devra peut-être la reconfigurer.</string>
+    <string name="tag_system">Système</string>
+    <string name="tag_disabled">Désactivée</string>
+    <string name="tag_no_icon">Sans icône</string>
+    <string name="app_action_failed">Impossible pour %1$s : %2$s</string>
+    <string name="app_opened">%1$s ouverte sur %2$s.</string>
+    <string name="app_stopped">%1$s arrêtée sur %2$s.</string>
+    <string name="app_data_cleared">Données de %1$s effacées sur %2$s.</string>
+    <string name="app_uninstalled">%1$s désinstallée de %2$s.</string>
+    <string name="log_app_open">App %1$s ouverte</string>
+    <string name="log_app_force_stop">%1$s arrêtée</string>
+    <string name="log_app_clear_data">Données de %1$s effacées</string>
+    <string name="log_app_uninstall">%1$s désinstallée</string>
 </resources>

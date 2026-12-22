@@ -53,7 +53,7 @@ removes it, and so does a swipe, with Undo. Kept on the phone (`files/library.js
 | Shared links | Yes; the TV picks the app | Yes; you pick the app under **Open with** |
 | IMDb titles in Nuvio | Opens the title's page | Straight to the stream picker, with the episode |
 | IMDb titles in Stremio | The streams, with the episode | The streams, with the episode |
-| ADB tools (Settings) | No | Run a command, install an APK |
+| ADB tools (Settings) | No | The TV's apps (open, force stop, clear data, uninstall), run a command, install an APK |
 
 Skiff uses USB debugging when the TV allows this phone, else pairing. Settings → Connection can fix either one per TV,
 and Settings → Activity shows how each thing was sent.
@@ -111,9 +111,9 @@ build* 7 times; then Developer options → turn on **USB debugging**, and allow 
 ## Privacy
 
 Skiff sends crash reports and errors (Firebase Crashlytics) and usage (Firebase Analytics): which screens and
-features are used, whether opening a link, playing a title, connecting the remote, pairing, an ADB command or an APK
-install worked, with how (pairing or USB debugging) and, for links, the site (youtube.com); and where something
-failed, with the kind of error. Never titles, links, typed or searched text, or commands. **Settings → Privacy** turns both off. Titles' names and art come from Cinemeta; history stays on the phone.
+features are used, whether opening a link, playing a title, connecting the remote, pairing, an ADB command, an APK
+install or an action on a TV app worked, with how (pairing or USB debugging) and, for links, the site (youtube.com); and where something
+failed, with the kind of error. Never titles, links, typed or searched text, which apps are on your TV, or commands. **Settings → Privacy** turns both off. Titles' names and art come from Cinemeta; history stays on the phone.
 Details: [PRIVACY.md](PRIVACY.md).
 
 ## Languages

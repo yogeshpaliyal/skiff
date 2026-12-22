@@ -270,4 +270,35 @@
     <string name="no_player_for_stream_install">%1$s पर कोई वीडियो प्लेयर यह स्ट्रीम नहीं खोलता। TV पर VLC (या कोई और प्लेयर) इंस्टॉल करें, फिर दोबारा कोशिश करें।</string>
     <string name="tv_no_player">TV पर कोई वीडियो प्लेयर यह स्ट्रीम नहीं खोलता। TV पर VLC इंस्टॉल करें।</string>
     <string name="hint_stream_pairing">पेयरिंग में TV स्ट्रीम के लिए ऐप खुद चुनता है। इसे VLC में चलाने के लिए TV पर USB डीबगिंग चालू करें।</string>
+
+    <!-- TV apps (Settings → ADB tools) -->
+    <string name="tv_apps">TV ऐप्स</string>
+    <string name="tv_apps_help">%1$s के ऐप्स खोलें, बंद करें, उनका डेटा मिटाएं या अनइंस्टॉल करें।</string>
+    <string name="refresh">रीफ़्रेश करें</string>
+    <string name="search_apps">ऐप्स खोजें</string>
+    <string name="show_system_apps">सिस्टम ऐप्स दिखाएं</string>
+    <string name="no_tv_apps">कोई ऐप नहीं। TV के अपने ऐप्स देखने के लिए सिस्टम ऐप्स दिखाएं चालू करें।</string>
+    <string name="no_tv_apps_match">कोई ऐप मेल नहीं खाता।</string>
+    <string name="app_open">खोलें</string>
+    <string name="app_force_stop">ज़बरदस्ती बंद करें</string>
+    <string name="app_clear_data">डेटा मिटाएं</string>
+    <string name="app_uninstall">अनइंस्टॉल करें</string>
+    <string name="system_app_note">यह ऐप TV के साथ आया है, इसलिए इसे यहां से अनइंस्टॉल नहीं किया जा सकता।</string>
+    <string name="confirm_uninstall">%1$s अनइंस्टॉल करें?</string>
+    <string name="confirm_uninstall_body">यह अपने डेटा के साथ %1$s से हट जाएगा। इसे TV के स्टोर से फिर से इंस्टॉल करें।</string>
+    <string name="confirm_clear_data">%1$s का डेटा मिटाएं?</string>
+    <string name="confirm_clear_data_body">इसकी सेटिंग्स, साइन-इन और डाउनलोड मिट जाएंगे, जैसे अभी इंस्टॉल हुआ हो।</string>
+    <string name="confirm_clear_system">यह TV के साथ आया है: TV को इसे फिर से सेट करना पड़ सकता है।</string>
+    <string name="tag_system">सिस्टम</string>
+    <string name="tag_disabled">बंद</string>
+    <string name="tag_no_icon">कोई आइकन नहीं</string>
+    <string name="app_action_failed">%1$s के साथ यह नहीं हो सका: %2$s</string>
+    <string name="app_opened">%2$s पर %1$s खोला।</string>
+    <string name="app_stopped">%2$s पर %1$s बंद किया।</string>
+    <string name="app_data_cleared">%2$s पर %1$s का डेटा मिटाया।</string>
+    <string name="app_uninstalled">%2$s से %1$s अनइंस्टॉल किया।</string>
+    <string name="log_app_open">ऐप %1$s खोला</string>
+    <string name="log_app_force_stop">%1$s बंद किया</string>
+    <string name="log_app_clear_data">%1$s का डेटा मिटाया</string>
+    <string name="log_app_uninstall">%1$s अनइंस्टॉल किया</string>
 </resources>

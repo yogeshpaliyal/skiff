@@ -83,6 +83,68 @@ object TvLink {
         withContext(Dispatchers.IO) { connect(context, host, answer = 300_000).use { it.install(apk, "-r") } }
     }
 
+    /**
+     * An app installed on the TV (Settings → TV apps): `system` when it came with the TV (updated or not), `disabled`
+     * when it's turned off, and `launcher` the screen its home-screen icon starts (null: no icon, a service or a
+     * system part).
+     */
+    data class TvApp(val pkg: String, val system: Boolean, val disabled: Boolean, val launcher: String?) {
+        /** The rules' name for it ("YouTube"), else its package: ADB gives no app names without pulling each APK. */
+        val name: String get() = Rules.appName(pkg)
+        val named: Boolean get() = name != pkg
+    }
+
+    /** What can be done to a TV app: open it, stop it, clear its data (as a fresh install), or uninstall it. */
+    enum class AppAction { OPEN, FORCE_STOP, CLEAR_DATA, UNINSTALL }
+
+    /** Off the main thread. Every app on the TV, named ones first, then by package. Throws when the TV can't be reached. */
+    suspend fun installedApps(context: Context, host: String): List<TvApp> =
+        if (Demo.on) Demo.tvApps() else withTv(context, host) { tv -> parseApps(tv.shell(APPS_COMMAND).output) }
+
+    private const val LAUNCHERS = "cmd package query-activities --brief -a android.intent.action.MAIN -c"
+
+    /** One shell call: the user apps, the system ones, the disabled ones, then the home screen's icons (TV and phone). */
+    internal val APPS_COMMAND = "pm list packages -3; echo '$SPLIT'; pm list packages -s; echo '$SPLIT'; pm list packages -d; " +
+        "echo '$SPLIT'; $LAUNCHERS android.intent.category.LEANBACK_LAUNCHER; echo '$SPLIT'; $LAUNCHERS android.intent.category.LAUNCHER"
+
+    /** APPS_COMMAND's answer, as apps. A TV's own icon (LEANBACK_LAUNCHER) wins over a phone-style one. */
+    internal fun parseApps(out: String): List<TvApp> {
+        val parts = out.split(SPLIT)
+        fun pkgs(i: Int) = parts.getOrNull(i).orEmpty().lines().map { it.trim() }
+            .filter { it.startsWith("package:") }.map { it.removePrefix("package:").trim() }.filter { it.isNotEmpty() }
+        val user = pkgs(0)
+        val system = pkgs(1)
+        val disabled = pkgs(2).toSet()
+        val launchers = LinkedHashMap<String, String>()
+        for (c in components(parts.getOrNull(3).orEmpty()) + components(parts.getOrNull(4).orEmpty())) {
+            launchers.putIfAbsent(c.substringBefore('/'), c)
+        }
+        val userSet = user.toSet()
+        return (user + system.filter { it !in userSet }).distinct()
+            .map { TvApp(it, system = it !in userSet, disabled = it in disabled, launcher = launchers[it]) }
+            .sortedWith(compareBy<TvApp>({ !it.named }, { it.name.lowercase() }))
+    }
+
+    /** The shell command for an action on `app`, every value quoted. */
+    internal fun appCommand(app: TvApp, action: AppAction): String = when (action) {
+        // As the home screen starts it (NEW_TASK | RESET_TASK_IF_NEEDED): to the front if it's open. No icon: monkey
+        // finds its launcher screen, if it has one.
+        AppAction.OPEN -> app.launcher?.let { "am start -n ${q(it)} -a android.intent.action.MAIN -f 0x10200000" }
+            ?: "monkey -p ${q(app.pkg)} -c android.intent.category.LEANBACK_LAUNCHER -c android.intent.category.LAUNCHER 1"
+        AppAction.FORCE_STOP -> "am force-stop ${q(app.pkg)}"
+        AppAction.CLEAR_DATA -> "pm clear ${q(app.pkg)}"
+        AppAction.UNINSTALL -> "pm uninstall ${q(app.pkg)}"
+    }
+
+    /** Off the main thread. Does `action` to `app` on the TV; throws with the TV's answer when it refuses. */
+    suspend fun appAction(context: Context, host: String, app: TvApp, action: AppAction): Unit =
+        if (Demo.on) delay(500) else withTv(context, host) { tv ->
+            val r = tv.shell(appCommand(app, action))
+            val out = r.allOutput.trim()
+            val refused = r.exitCode != 0 || out.contains("Error") || out.contains("Failure") || out.contains("No activities found")
+            if (refused) error(out.ifEmpty { context.getString(R.string.tv_said_no, r.exitCode) })
+        }
+
     /** Off the main thread. The Nuvio apps on that TV, the TV build first, then Stremio. Throws when the TV can't be reached. */
     suspend fun apps(context: Context, host: String): List<NuvioApp> =
         if (Demo.on) Demo.nuvioApps() else withTv(context, host) { tv -> detect(context, tv) }

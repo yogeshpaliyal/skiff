@@ -87,7 +87,8 @@ import java.io.File
  * Settings, for the TV picked:
  *  - Connection: paired or not, whether its ADB answers, and how the remote and links reach it (Automatic, Pairing,
  *    USB debugging); forget or redo the pairing;
- *  - ADB tools (USB debugging): a shell command, an APK from the phone installed on the TV;
+ *  - ADB tools (USB debugging): the TV's apps (their own screen: open, stop, clear data, uninstall), a shell command,
+ *    an APK from the phone installed on the TV;
  *  - Activity (its own screen): what was sent to the TV, and how.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -180,6 +181,13 @@ fun SettingsScreen(host: String, tvName: String, onBack: () -> Unit, startOnActi
     if (showActivity) {
         BackHandler { showActivity = false }
         ActivityScreen(onBack = { showActivity = false })
+        return
+    }
+
+    var showTvApps by remember { mutableStateOf(false) }
+    if (showTvApps) {
+        BackHandler { showTvApps = false }
+        TvAppsScreen(host, tvLabel, onBack = { showTvApps = false })
         return
     }
 
@@ -279,6 +287,25 @@ fun SettingsScreen(host: String, tvName: String, onBack: () -> Unit, startOnActi
                 )
             }
             val tools = hostOk && adb == TvLink.Adb.ALLOWED
+            Card(
+                onClick = { showTvApps = true },
+                enabled = tools,
+                shape = MaterialTheme.shapes.extraLarge,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.tv_apps), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            stringResource(R.string.tv_apps_help, tvLabel),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null)
+                }
+            }
             Panel {
                 Text(stringResource(R.string.run_command), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 Text(
